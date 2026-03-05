@@ -1,0 +1,256 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Happy Birthday Lathifaz Zahra</title>
+<link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Poppins:wght@300;400;500&display=swap" rel="stylesheet">
+
+<style>
+body {
+    margin: 0;
+    font-family: 'Poppins', sans-serif;
+    background: linear-gradient(135deg, #ffd6ec, #ff69b4);
+    overflow-x: hidden;
+    text-align: center;
+}
+
+/* NAMA */
+.name {
+    font-family: 'Great Vibes', cursive;
+    font-size: 42px;
+    color: #ff1493;
+    animation: glow 2s infinite alternate;
+}
+
+/* SURAT */
+#letter {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #444;
+    line-height: 1.7;
+}
+
+/* GLOW ANIMATION */
+@keyframes glow {
+    0% {
+        text-shadow: 0 0 5px #ff69b4,
+                     0 0 10px #ff69b4,
+                     0 0 20px #ff1493;
+    }
+    100% {
+        text-shadow: 0 0 10px #ff69b4,
+                     0 0 20px #ff1493,
+                     0 0 30px #ff1493;
+    }
+}
+
+/* BUTTON */
+button {
+    margin-top: 20px;
+    padding: 12px 25px;
+    background-color: #ff69b4;
+    border: none;
+    border-radius: 30px;
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+button:hover {
+    background-color: #ff1493;
+    transform: scale(1.05);
+}
+
+/* LETTER */
+#letter {
+    margin-top: 20px;
+    font-size: 16px;
+    color: #444;
+    line-height: 1.6;
+    min-height: 120px;
+    white-space: pre-line;
+}
+
+/* GALLERY */
+.gallery {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 25px;
+    padding: 30px;
+    flex-wrap: wrap;
+}
+
+/* FRAME FOTO */
+.photo-frame {
+    background: white;
+    padding: 10px 10px 25px 10px;
+    border-radius: 15px;
+    box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+    border: 3px solid #ffb6d9;
+    transform: rotate(-2deg);
+    transition: 0.4s;
+}
+
+/* FOTO */
+.photo-frame img {
+    width: 220px;
+    height: 280px;
+    object-fit: cover;
+    border-radius: 10px;
+    display: block;
+    animation: slowZoom 10s infinite alternate ease-in-out;
+}
+
+/* EFEK HOVER */
+.photo-frame:hover {
+    transform: rotate(0deg) scale(1.05);
+}
+
+/* RESPONSIVE HP */
+@media (max-width:600px) {
+    .photo-frame img {
+        width: 160px;
+        height: 210px;
+    }
+}
+
+/* BUNGA */
+.flower {
+    position: fixed;
+    top: -10px;
+    font-size: 20px;
+    animation: fall linear infinite;
+    z-index: 1;
+}
+
+@keyframes fall {
+    to { transform: translateY(110vh); }
+}
+
+/* RESPONSIVE */
+@media (min-width: 768px) {
+    .gallery { grid-template-columns: repeat(4, 1fr); }
+    .name { font-size: 40px; }
+}
+.card {
+    background: #fffafc;
+    padding: 30px;
+    border-radius: 15px;
+    max-width: 600px;
+    margin: 60px auto;
+    box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+    border: 2px solid #ffd1e8;
+    position: relative;
+}
+
+/* efek kertas */
+.card::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("https://www.transparenttextures.com/patterns/paper-fibers.png");
+    opacity: 0.25;
+    border-radius: 15px;
+    pointer-events: none;
+}
+#letter {
+    margin-top: 20px;
+    font-size: 17px;
+    color: #444;
+    line-height: 1.8;
+    text-align: left;
+}
+#letter {
+    background: repeating-linear-gradient(
+        rgb(247, 179, 228),
+        rgb(238, 158, 222) 28px,
+        #f4aed3 29px
+    );
+    padding: 15px;
+    border-radius: 10px;
+}
+</style>
+</head>
+<body>
+
+<audio id="musik" loop>
+    <source src="lagu1.mp3" type="audio/mpeg">
+</audio>
+
+<div class="card">
+    <h2>🎉 Happy Birthday 🎉</h2>
+    <div class="name">Lathifaz Zahra</div>
+
+    <button onclick="startLetter()">Buka Surat 💌</button>
+
+    <div id="letter"></div>
+</div>
+
+<div class="gallery">
+
+    <div class="photo-frame">
+        <img src="foto1.jpg">
+    </div>
+
+    <div class="photo-frame">
+        <img src="foto2.jpg">
+    </div>
+
+</div>
+
+<script>
+const text = `Lathifaz Zahra...
+
+Di tanggal 5 Maret 2026 ini,
+aku ingin kamu tahu bahwa kamu adalah seseorang yang sangat berharga.
+
+Semoga setiap langkahmu dipenuhi kebahagiaan.
+Semoga impianmu satu per satu menjadi nyata.
+Dan semoga senyummu selalu punya alasan untuk bersinar.
+
+Terima kasih sudah menjadi kamu yang luar biasa.
+Selamat ulang tahun 💖`;
+
+let i = 0;
+let typing = false;
+
+function startLetter() {
+    if (typing) return;
+    typing = true;
+
+    document.querySelector("button").style.display = "none";
+
+    // PLAY MUSIK
+    const music = document.getElementById("musik");
+    music.play();
+
+    typeWriter();
+}
+
+function typeWriter() {
+    if (i < text.length) {
+        document.getElementById("letter").innerHTML += text.charAt(i);
+        i++;
+        setTimeout(typeWriter, 40);
+    }
+}
+
+/* BUNGA JATUH */
+function createFlower() {
+    const flower = document.createElement("div");
+    flower.classList.add("flower");
+    flower.innerHTML = "🌸";
+    flower.style.left = Math.random() * 100 + "vw";
+    flower.style.animationDuration = (Math.random() * 3 + 6) + "s";
+    flower.style.opacity = Math.random();
+    document.body.appendChild(flower);
+    setTimeout(() => flower.remove(), 9000);
+}
+setInterval(createFlower, 500);
+</script>
+
+</body>
+</html>
